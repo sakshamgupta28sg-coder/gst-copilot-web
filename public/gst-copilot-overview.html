@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GST Copilot — Product Overview</title>
+<style>
+  /* ── Reset & base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* ── Page container ── */
+  .page {
+    width: 794px;          /* A4 at 96 dpi */
+    min-height: 1123px;
+    background: #ffffff;
+    margin: 32px auto;
+    padding: 0;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.10);
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  /* ── Colours ── */
+  :root {
+    --navy:   #0f2557;
+    --blue:   #2563eb;
+    --sky:    #eff6ff;
+    --green:  #059669;
+    --mint:   #ecfdf5;
+    --amber:  #d97706;
+    --sand:   #fffbeb;
+    --slate:  #475569;
+    --border: #e2e8f0;
+    --muted:  #94a3b8;
+  }
+
+  /* ═══════════════════════════════════════════════════
+     PAGE 1
+  ═══════════════════════════════════════════════════ */
+
+  /* ── Header bar ── */
+  .header {
+    background: var(--navy);
+    padding: 28px 40px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-icon {
+    width: 42px; height: 42px;
+    background: var(--blue);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .brand-name {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .brand-sub {
+    color: #93c5fd;
+    font-size: 11px;
+    margin-top: 1px;
+  }
+  .header-badge {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #bfdbfe;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ── Hero strip ── */
+  .hero {
+    background: var(--sky);
+    border-bottom: 2px solid #bfdbfe;
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .hero-text { flex: 1; }
+  .hero-headline {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 7px;
+  }
+  .hero-headline span { color: var(--blue); }
+  .hero-desc {
+    color: var(--slate);
+    font-size: 12.5px;
+    max-width: 420px;
+  }
+  .hero-stat-row {
+    display: flex;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .stat-chip {
+    background: #fff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 8px 14px;
+    text-align: center;
+  }
+  .stat-chip .n {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .stat-chip .l {
+    font-size: 9.5px;
+    color: var(--slate);
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .hero-tag {
+    background: var(--blue);
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    line-height: 1.6;
+  }
+  .hero-tag strong { font-size: 13px; display: block; }
+
+  /* ── Section ── */
+  .section { padding: 22px 40px; }
+  .section + .section { padding-top: 0; }
+
+  .section-title {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* ── Problem row ── */
+  .problem-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+  .problem-card {
+    border: 1px solid #fecaca;
+    background: #fff5f5;
+    border-radius: 10px;
+    padding: 13px 14px;
+  }
+  .problem-card .icon { font-size: 20px; margin-bottom: 6px; }
+  .problem-card .title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #991b1b;
+    margin-bottom: 4px;
+  }
+  .problem-card .body {
+    font-size: 11px;
+    color: #7f1d1d;
+    line-height: 1.45;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 40px;
+  }
+
+  /* ── Tools grid ── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .tool-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .tool-card.ai-tool { border-color: #bfdbfe; background: var(--sky); }
+  .tool-card.free-tool { border-color: #a7f3d0; background: var(--mint); }
+  .tool-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .ai-icon { background: #dbeafe; }
+  .free-icon { background: #d1fae5; }
+  .tool-info .tool-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .ai-badge {
+    background: #7c3aed;
+    color: #fff;
+    font-size: 8px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+  }
+  .free-badge {
+    background: var(--green);
+    color: #fff;
+    font-size: 8px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .tool-info .tool-desc {
+    font-size: 10.5px;
+    color: var(--slate);
+    line-height: 1.4;
+  }
+
+  /* ── Section label row ── */
+  .label-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .label-row .section-title { margin-bottom: 0; }
+  .label-row .line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ── Footer ── */
+  .footer {
+    background: var(--navy);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-left { color: #93c5fd; font-size: 10.5px; }
+  .footer-right { color: #475569; font-size: 10px; }
+  .footer-right span { color: #64748b; }
+
+  /* ═══════════════════════════════════════════════════
+     PAGE 2
+  ═══════════════════════════════════════════════════ */
+
+  .page2-header {
+    background: var(--navy);
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .page2-header .brand-name { color: #fff; font-size: 15px; font-weight: 700; }
+  .page2-header .page-label {
+    color: #93c5fd;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── Steps section ── */
+  .how-section { padding: 22px 40px 16px; }
+  .how-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .how-sub {
+    font-size: 11.5px;
+    color: var(--slate);
+    margin-bottom: 18px;
+  }
+
+  .feature-block {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .feature-block-header {
+    background: var(--navy);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .fh-icon {
+    width: 28px; height: 28px;
+    background: var(--blue);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .fh-name { color: #fff; font-size: 13px; font-weight: 700; }
+  .fh-tag {
+    margin-left: auto;
+    background: rgba(255,255,255,0.12);
+    color: #bfdbfe;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .feature-block-body {
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .step {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 20px; height: 20px;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-text {
+    font-size: 11px;
+    color: var(--slate);
+    line-height: 1.45;
+  }
+  .step-text strong { color: var(--navy); display: block; margin-bottom: 1px; font-size: 11.5px; }
+
+  /* ── Output example ── */
+  .output-row {
+    grid-column: 1 / -1;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 10.5px;
+    color: var(--slate);
+    margin-top: 2px;
+  }
+  .output-row strong { color: var(--green); }
+
+  /* ── Free tools strip ── */
+  .free-strip {
+    background: var(--mint);
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    margin: 0 40px 16px;
+    padding: 14px 18px;
+  }
+  .free-strip-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: #065f46;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .free-strip-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #a7f3d0;
+  }
+  .free-tool-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .free-tool-item {
+    background: #fff;
+    border: 1px solid #a7f3d0;
+    border-radius: 8px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .free-tool-item .fti-icon { font-size: 18px; margin-bottom: 4px; }
+  .free-tool-item .fti-name {
+    font-size: 10px;
+    font-weight: 700;
+    color: #065f46;
+    line-height: 1.3;
+  }
+  .free-tool-item .fti-desc {
+    font-size: 9px;
+    color: #6b7280;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  /* ── Getting started box ── */
+  .start-box {
+    margin: 0 40px 16px;
+    background: var(--sky);
+    border: 2px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 16px 22px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .start-box-left { flex: 1; }
+  .start-box-left .sb-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .start-box-left .sb-steps {
+    display: flex;
+    gap: 12px;
+  }
+  .sb-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--slate);
+  }
+  .sb-step .sbs-n {
+    width: 18px; height: 18px;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 9px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .start-box-right {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 20px;
+    text-align: center;
+    min-width: 140px;
+  }
+  .start-box-right .sbr-label {
+    font-size: 9px;
+    color: #93c5fd;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+  }
+  .start-box-right .sbr-url {
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .start-box-right .sbr-note {
+    font-size: 9px;
+    color: #93c5fd;
+    margin-top: 4px;
+  }
+
+  /* ── Built with ── */
+  .built-with {
+    margin: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+  .bw-label { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+  .bw-chips { display: flex; gap: 6px; }
+  .bw-chip {
+    background: #f1f5f9;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--slate);
+  }
+
+  /* ── Print ── */
+  @media print {
+    body { background: #fff; }
+    .page { margin: 0; box-shadow: none; page-break-after: always; }
+    @page { size: A4; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════
+     PAGE 1 — What is GST Copilot
+════════════════════════════════════════════════ -->
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="brand">
+      <div class="brand-icon">🧾</div>
+      <div>
+        <div class="brand-name">GST Copilot</div>
+        <div class="brand-sub">AI-powered GST compliance for India</div>
+      </div>
+    </div>
+    <div class="header-badge">Powered by Claude AI</div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-headline">
+        GST compliance is<br>
+        <span>too complex to do manually.</span>
+      </div>
+      <div class="hero-desc">
+        GST Copilot brings AI into your compliance workflow — parsing invoices,
+        flagging ITC mismatches, drafting notice replies, and prepping your
+        GSTR filings. In seconds, not hours.
+      </div>
+      <div class="hero-stat-row">
+        <div class="stat-chip"><div class="n">10</div><div class="l">Tools</div></div>
+        <div class="stat-chip"><div class="n">5</div><div class="l">AI-Powered</div></div>
+        <div class="stat-chip"><div class="n">5</div><div class="l">Free Calculators</div></div>
+        <div class="stat-chip"><div class="n">₹0</div><div class="l">To Try</div></div>
+      </div>
+    </div>
+    <div class="hero-tag">
+      <strong>Built for</strong>
+      Chartered Accountants<br>
+      Tax Consultants<br>
+      SME Finance Teams<br>
+      CFOs &amp; Founders
+    </div>
+  </div>
+
+  <!-- Problem -->
+  <div class="section">
+    <div class="label-row">
+      <div class="section-title">The Problem</div>
+      <div class="line"></div>
+    </div>
+    <div class="problem-row">
+      <div class="problem-card">
+        <div class="icon">📬</div>
+        <div class="title">GST Notices Are Stressful</div>
+        <div class="body">ASMT-10, DRC-01, SCN — notices arrive with tight deadlines. Drafting a legally sound reply takes hours and requires deep knowledge of the CGST Act.</div>
+      </div>
+      <div class="problem-card">
+        <div class="icon">⚠️</div>
+        <div class="title">ITC Mismatches Cost You Money</div>
+        <div class="body">Your books vs GSTR-2B rarely match perfectly. Unreconciled mismatches mean ITC at risk — but manual checking across hundreds of invoices is error-prone.</div>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🕐</div>
+        <div class="title">Filing Prep Is Time-Consuming</div>
+        <div class="body">Sorting B2B vs B2C, computing GSTR-3B Table 3.1, checking HSN codes, flagging compliance issues — it's repetitive work that slows every CA's month-end.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- AI Tools -->
+  <div class="section">
+    <div class="label-row">
+      <div class="section-title">AI-Powered Tools</div>
+      <div class="line"></div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card ai-tool">
+        <div class="tool-icon ai-icon">📄</div>
+        <div class="tool-info">
+          <div class="tool-name">Invoice Parser <span class="ai-badge">AI</span></div>
+          <div class="tool-desc">Paste or upload any invoice. Claude extracts every GST field — validates GSTIN, verifies tax math, flags errors.</div>
+        </div>
+      </div>
+      <div class="tool-card ai-tool">
+        <div class="tool-icon ai-icon">📋</div>
+        <div class="tool-info">
+          <div class="tool-name">GSTR Filing Prep <span class="ai-badge">AI</span></div>
+          <div class="tool-desc">Paste your invoice data and get a complete GSTR-1 &amp; 3B prep report with Table 3.1, ITC guidance, and compliance flags.</div>
+        </div>
+      </div>
+      <div class="tool-card ai-tool">
+        <div class="tool-icon ai-icon">✉️</div>
+        <div class="tool-info">
+          <div class="tool-name">Notice Reply Drafter <span class="ai-badge">AI</span></div>
+          <div class="tool-desc">Paste a GST notice. Get a professionally drafted reply with correct CGST Act citations, factual submissions, and prayer.</div>
+        </div>
+      </div>
+      <div class="tool-card ai-tool">
+        <div class="tool-icon ai-icon">🔍</div>
+        <div class="tool-info">
+          <div class="tool-name">HSN / SAC Finder <span class="ai-badge">AI</span></div>
+          <div class="tool-desc">Describe any product or service in plain English. Get the correct HSN/SAC code, GST rate, cess, and classification rationale.</div>
+        </div>
+      </div>
+      <div class="tool-card ai-tool" style="grid-column: 1 / -1;">
+        <div class="tool-icon ai-icon">📊</div>
+        <div class="tool-info">
+          <div class="tool-name">GSTR-2B Reconciliation <span class="ai-badge">AI</span></div>
+          <div class="tool-desc">Upload your purchase register and GSTR-2B data. Instantly see every mismatch — missing invoices, amount differences, GSTIN errors — with ITC-at-risk quantified and an AI-written action summary.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- Free Tools teaser -->
+  <div class="section">
+    <div class="label-row">
+      <div class="section-title">Always-Free Calculators (No AI · No Sign-up)</div>
+      <div class="line"></div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card free-tool">
+        <div class="tool-icon free-icon">✅</div>
+        <div class="tool-info">
+          <div class="tool-name">ITC Eligibility <span class="free-badge">FREE</span></div>
+          <div class="tool-desc">Check Section 17(5) blocked credits instantly with a guided checklist.</div>
+        </div>
+      </div>
+      <div class="tool-card free-tool">
+        <div class="tool-icon free-icon">🔁</div>
+        <div class="tool-info">
+          <div class="tool-name">Rule 42/43 Reversal <span class="free-badge">FREE</span></div>
+          <div class="tool-desc">Compute ITC reversal for mixed-supply businesses in seconds.</div>
+        </div>
+      </div>
+      <div class="tool-card free-tool">
+        <div class="tool-icon free-icon">⚡</div>
+        <div class="tool-info">
+          <div class="tool-name">Penalty &amp; Interest <span class="free-badge">FREE</span></div>
+          <div class="tool-desc">Calculate late fees and 18% interest for delayed GSTR filings.</div>
+        </div>
+      </div>
+      <div class="tool-card free-tool">
+        <div class="tool-icon free-icon">📍</div>
+        <div class="tool-info">
+          <div class="tool-name">Place of Supply + Calendar <span class="free-badge">FREE</span></div>
+          <div class="tool-desc">Determine IGST vs CGST/SGST. Track all GSTR due dates for the next 6 months.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-left">GST Copilot &nbsp;·&nbsp; Built with Claude AI (Anthropic) &nbsp;·&nbsp; Next.js + FastAPI</div>
+    <div class="footer-right">Page 1 of 2 &nbsp;·&nbsp; <span>How to Use →</span></div>
+  </div>
+
+</div>
+
+
+<!-- ════════════════════════════════════════════════
+     PAGE 2 — How to Use
+════════════════════════════════════════════════ -->
+<div class="page">
+
+  <!-- Header -->
+  <div class="page2-header">
+    <div>
+      <div class="brand-name">GST Copilot</div>
+      <div style="color:#93c5fd;font-size:10px;margin-top:2px;">How to Use — Step by Step</div>
+    </div>
+    <div class="page-label">Page 2 of 2</div>
+  </div>
+
+  <!-- How to use section -->
+  <div class="how-section">
+    <div class="how-title">Use any tool in under 60 seconds</div>
+    <div class="how-sub">No installation. No data upload to third-party servers. Open the dashboard and start.</div>
+
+    <!-- Invoice Parser -->
+    <div class="feature-block">
+      <div class="feature-block-header">
+        <div class="fh-icon">📄</div>
+        <div class="fh-name">Invoice Parser</div>
+        <div class="fh-tag">AI · Sonnet 4.6</div>
+      </div>
+      <div class="feature-block-body">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Paste invoice text</strong>Copy any invoice from email, ERP, or PDF — paste raw text into the box.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Click Parse Invoice</strong>Claude extracts all fields and calls validation tools to verify each GSTIN and tax amount.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Review &amp; export</strong>Get structured output: invoice number, GSTINs, taxable value, CGST/SGST/IGST, line items.</div>
+        </div>
+        <div class="output-row"><strong>Output includes:</strong> Supplier &amp; buyer GSTIN validation · Tax math verification · Supply type (B2B/B2C/Export) · All line items with HSN codes</div>
+      </div>
+    </div>
+
+    <!-- GSTR Prep -->
+    <div class="feature-block">
+      <div class="feature-block-header">
+        <div class="fh-icon">📋</div>
+        <div class="fh-name">GSTR Filing Prep</div>
+        <div class="fh-tag">AI · Two-Phase Agent</div>
+      </div>
+      <div class="feature-block-body">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Enter invoice data</strong>Paste invoice rows in CSV format: type, invoice no, buyer GSTIN, name, taxable value, GST rate.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Set period &amp; type</strong>Select filing period (e.g. Oct-2024) and monthly or quarterly filing.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Get streaming report</strong>Report streams live: B2B/B2C tables, tax-rate summary, GSTR-3B Table 3.1, compliance flags, checklist.</div>
+        </div>
+        <div class="output-row"><strong>Output includes:</strong> IGST/CGST/SGST split · High-value B2C e-invoice flags · Invalid GSTIN alerts · Filing due dates · GSTR-3B Table 4 ITC guidance</div>
+      </div>
+    </div>
+
+    <!-- Notice Reply -->
+    <div class="feature-block">
+      <div class="feature-block-header">
+        <div class="fh-icon">✉️</div>
+        <div class="fh-name">Notice Reply Drafter</div>
+        <div class="fh-tag">AI · Legal Reasoning</div>
+      </div>
+      <div class="feature-block-body">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text"><strong>Paste the notice</strong>Copy the full notice text (ASMT-10, DRC-01, SCN, GSTR-3A, etc.) into the text box.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text"><strong>Add taxpayer details</strong>Enter name, GSTIN, address, and any additional facts the CA wants to include in submissions.</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Download the draft</strong>Get a complete reply letter with legal citations, factual submissions, prayer for relief, and enclosures list.</div>
+        </div>
+        <div class="output-row"><strong>Output includes:</strong> Correct CGST Act section citations · Grounds addressed individually · Prayer &amp; relief sought · Suggested enclosures · Ready to print &amp; file</div>
+      </div>
+    </div>
+
+    <!-- HSN + Recon side by side -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div class="feature-block" style="margin-bottom:0;">
+        <div class="feature-block-header">
+          <div class="fh-icon">🔍</div>
+          <div class="fh-name">HSN / SAC Finder</div>
+          <div class="fh-tag">AI</div>
+        </div>
+        <div class="feature-block-body" style="grid-template-columns:1fr;">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text"><strong>Type the description</strong>Plain English — "laptop computer", "gold jewellery", "consulting services".</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text"><strong>Instant result</strong>HSN/SAC code, GST rate, cess, supply type, unit of measure, and classification rationale.</div>
+          </div>
+        </div>
+      </div>
+      <div class="feature-block" style="margin-bottom:0;">
+        <div class="feature-block-header">
+          <div class="fh-icon">📊</div>
+          <div class="fh-name">GSTR-2B Reconciliation</div>
+          <div class="fh-tag">AI Summary</div>
+        </div>
+        <div class="feature-block-body" style="grid-template-columns:1fr;">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-text"><strong>Enter books + 2B data</strong>Paste invoice rows from your purchase register and GSTR-2B download.</div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-text"><strong>See every mismatch</strong>Missing in 2B, amount differences, rate mismatches — with ITC at risk and action summary.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Free tools -->
+  <div class="free-strip">
+    <div class="free-strip-title">Always-Free Tools — No AI, Instant Results</div>
+    <div class="free-tool-row">
+      <div class="free-tool-item">
+        <div class="fti-icon">✅</div>
+        <div class="fti-name">ITC Eligibility</div>
+        <div class="fti-desc">Sec 17(5) checker with guided questions</div>
+      </div>
+      <div class="free-tool-item">
+        <div class="fti-icon">🔁</div>
+        <div class="fti-name">Rule 42/43 Reversal</div>
+        <div class="fti-desc">ITC reversal for mixed-supply businesses</div>
+      </div>
+      <div class="free-tool-item">
+        <div class="fti-icon">⚡</div>
+        <div class="fti-name">Penalty Calculator</div>
+        <div class="fti-desc">Late fees + 18% interest on delayed filings</div>
+      </div>
+      <div class="free-tool-item">
+        <div class="fti-icon">📍</div>
+        <div class="fti-name">Place of Supply</div>
+        <div class="fti-desc">IGST vs CGST/SGST with legal section ref</div>
+      </div>
+      <div class="free-tool-item">
+        <div class="fti-icon">📅</div>
+        <div class="fti-name">Compliance Calendar</div>
+        <div class="fti-desc">GSTR-1/3B/9 due dates, 6-month rolling</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Getting started -->
+  <div class="start-box">
+    <div class="start-box-left">
+      <div class="sb-title">Ready to try it?</div>
+      <div class="sb-steps">
+        <div class="sb-step"><div class="sbs-n">1</div>Open the link below</div>
+        <div class="sb-step"><div class="sbs-n">2</div>Pick any tool from the dashboard</div>
+        <div class="sb-step"><div class="sbs-n">3</div>Paste your data &amp; go</div>
+      </div>
+    </div>
+    <div class="start-box-right">
+      <div class="sbr-label">Try it free</div>
+      <div class="sbr-url">gst-copilot.vercel.app</div>
+      <div class="sbr-note">No sign-up required</div>
+    </div>
+  </div>
+
+  <!-- Built with -->
+  <div class="built-with">
+    <div class="bw-label">Built with</div>
+    <div class="bw-chips">
+      <div class="bw-chip">Claude AI (Anthropic)</div>
+      <div class="bw-chip">Next.js 15</div>
+      <div class="bw-chip">FastAPI</div>
+      <div class="bw-chip">Tailwind CSS</div>
+      <div class="bw-chip">Tool-Use Agents</div>
+      <div class="bw-chip">Prompt Caching</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
