@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tax Invoice — TSI/2024-25/1847</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; font-size: 13px; color: #111; background: #fff; }
+  .page { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 12mm 14mm; }
+
+  .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1a3a5c; padding-bottom: 10px; margin-bottom: 10px; }
+  .company-name { font-size: 20px; font-weight: 700; color: #1a3a5c; }
+  .company-sub { font-size: 11px; color: #555; margin-top: 2px; }
+  .invoice-title { text-align: right; }
+  .invoice-title h1 { font-size: 18px; font-weight: 700; color: #1a3a5c; letter-spacing: 1px; }
+  .invoice-title .inv-no { font-size: 13px; margin-top: 4px; }
+  .invoice-title .inv-date { font-size: 12px; color: #555; }
+
+  .parties { display: flex; gap: 20px; margin: 14px 0; }
+  .party-box { flex: 1; border: 1px solid #d0d0d0; border-radius: 4px; padding: 10px 12px; }
+  .party-box h3 { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: #888; margin-bottom: 6px; }
+  .party-name { font-size: 14px; font-weight: 700; color: #1a3a5c; }
+  .party-gstin { font-size: 11px; color: #444; margin-top: 3px; font-family: monospace; }
+  .party-addr { font-size: 11px; color: #555; margin-top: 4px; line-height: 1.5; }
+
+  .supply-row { display: flex; gap: 10px; margin-bottom: 14px; }
+  .supply-tag { background: #eef3ff; border: 1px solid #b8c8f0; border-radius: 3px; padding: 4px 10px; font-size: 11px; color: #1a3a5c; }
+  .supply-tag span { font-weight: 700; }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: 0; }
+  thead tr { background: #1a3a5c; color: #fff; }
+  thead th { padding: 8px 8px; font-size: 11px; font-weight: 600; text-align: left; }
+  thead th.right { text-align: right; }
+  tbody tr:nth-child(even) { background: #f7f9ff; }
+  tbody td { padding: 7px 8px; font-size: 12px; border-bottom: 1px solid #e8e8e8; vertical-align: top; }
+  tbody td.right { text-align: right; }
+  tbody td.mono { font-family: monospace; font-size: 11px; }
+
+  .totals-wrap { display: flex; justify-content: flex-end; margin-top: 0; }
+  .totals { width: 280px; border: 1px solid #d0d0d0; border-top: none; }
+  .totals tr td { padding: 6px 10px; font-size: 12px; }
+  .totals tr td:last-child { text-align: right; font-family: monospace; }
+  .totals .subtotal td { background: #f0f4ff; font-weight: 600; }
+  .totals .tax-row td { color: #444; }
+  .totals .grand td { background: #1a3a5c; color: #fff; font-size: 14px; font-weight: 700; }
+
+  .words { margin-top: 10px; font-size: 11px; color: #555; font-style: italic; }
+  .words span { font-weight: 600; color: #111; font-style: normal; }
+
+  .footer-grid { display: flex; gap: 20px; margin-top: 20px; }
+  .bank-box { flex: 1; border: 1px solid #d0d0d0; border-radius: 4px; padding: 10px 12px; }
+  .bank-box h3 { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: #888; margin-bottom: 6px; }
+  .bank-box p { font-size: 11px; color: #444; line-height: 1.7; }
+  .bank-box p strong { color: #111; }
+
+  .sign-box { flex: 1; border: 1px solid #d0d0d0; border-radius: 4px; padding: 10px 12px; text-align: center; }
+  .sign-box h3 { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: #888; margin-bottom: 30px; }
+  .sign-box .sign-line { border-top: 1px solid #aaa; padding-top: 6px; font-size: 11px; color: #555; }
+
+  .disclaimer { margin-top: 16px; text-align: center; font-size: 10px; color: #999; border-top: 1px solid #eee; padding-top: 8px; }
+
+  .hsn-badge { display: inline-block; background: #f0f4ff; border: 1px solid #c0d0f0; border-radius: 3px; padding: 1px 5px; font-size: 10px; color: #1a3a5c; font-family: monospace; margin-left: 4px; }
+
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { padding: 8mm 10mm; }
+    .no-print { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print" style="background:#1a3a5c;color:#fff;text-align:center;padding:10px;font-size:13px;">
+  Sample invoice for GST Copilot demo &nbsp;|&nbsp;
+  <strong>Print → Save as PDF</strong> to get a PDF file, then upload it to the Invoice Parser.
+</div>
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <div class="company-name">TechSupply India Pvt Ltd</div>
+      <div class="company-sub">101, Tech Park, Senapati Bapat Road, Pune – 411014, Maharashtra</div>
+      <div class="company-sub">GSTIN: <strong>27AABCT5432M1ZR</strong> &nbsp;|&nbsp; PAN: AABCT5432M &nbsp;|&nbsp; CIN: U72900MH2018PTC123456</div>
+      <div class="company-sub">Phone: 020-12345678 &nbsp;|&nbsp; Email: billing@techsupply.in</div>
+    </div>
+    <div class="invoice-title">
+      <h1>TAX INVOICE</h1>
+      <div class="inv-no"><strong>TSI/2024-25/1847</strong></div>
+      <div class="inv-date">Date: 15 November 2024</div>
+      <div class="inv-date" style="margin-top:4px;">Original for Recipient</div>
+    </div>
+  </div>
+
+  <!-- Parties -->
+  <div class="parties">
+    <div class="party-box">
+      <h3>Bill To / Ship To</h3>
+      <div class="party-name">ACME Technologies Pvt Ltd</div>
+      <div class="party-gstin">GSTIN: 27AABCA1234F1ZX</div>
+      <div class="party-addr">
+        Plot 45, MIDC, Andheri East<br>
+        Mumbai – 400093, Maharashtra<br>
+        Email: accounts@acmetech.in
+      </div>
+    </div>
+    <div class="party-box" style="max-width:220px;">
+      <h3>Invoice Details</h3>
+      <div class="party-addr" style="line-height:1.9;">
+        <strong>Invoice No.</strong> &nbsp; TSI/2024-25/1847<br>
+        <strong>Invoice Date</strong> &nbsp; 15/11/2024<br>
+        <strong>Due Date</strong> &nbsp; 30/11/2024<br>
+        <strong>Place of Supply</strong> &nbsp; Maharashtra (27)<br>
+        <strong>Reverse Charge</strong> &nbsp; No
+      </div>
+    </div>
+  </div>
+
+  <!-- Supply tags -->
+  <div class="supply-row">
+    <div class="supply-tag">Supply Type: <span>B2B</span></div>
+    <div class="supply-tag">Transaction: <span>Intra-State</span></div>
+    <div class="supply-tag">CGST + SGST applicable</div>
+  </div>
+
+  <!-- Line items -->
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28px;">#</th>
+        <th>Description of Goods / Services</th>
+        <th style="width:55px;">HSN/SAC</th>
+        <th style="width:40px;" class="right">Qty</th>
+        <th style="width:40px;">Unit</th>
+        <th style="width:80px;" class="right">Unit Rate (₹)</th>
+        <th style="width:90px;" class="right">Taxable Value (₹)</th>
+        <th style="width:55px;" class="right">CGST %</th>
+        <th style="width:75px;" class="right">CGST (₹)</th>
+        <th style="width:55px;" class="right">SGST %</th>
+        <th style="width:75px;" class="right">SGST (₹)</th>
+        <th style="width:90px;" class="right">Total (₹)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Intel Core i7 Processor (13th Gen)<br><span class="hsn-badge">HSN 8471</span></td>
+        <td class="mono">8471</td>
+        <td class="right">10</td>
+        <td>PCS</td>
+        <td class="right">28,500.00</td>
+        <td class="right">2,85,000.00</td>
+        <td class="right">9%</td>
+        <td class="right">25,650.00</td>
+        <td class="right">9%</td>
+        <td class="right">25,650.00</td>
+        <td class="right">3,36,300.00</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>16GB DDR5 RAM Module (3200MHz)<br><span class="hsn-badge">HSN 8473</span></td>
+        <td class="mono">8473</td>
+        <td class="right">20</td>
+        <td>PCS</td>
+        <td class="right">8,200.00</td>
+        <td class="right">1,64,000.00</td>
+        <td class="right">9%</td>
+        <td class="right">14,760.00</td>
+        <td class="right">9%</td>
+        <td class="right">14,760.00</td>
+        <td class="right">1,93,520.00</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>1TB NVMe SSD (PCIe Gen 4)<br><span class="hsn-badge">HSN 8471</span></td>
+        <td class="mono">8471</td>
+        <td class="right">15</td>
+        <td>PCS</td>
+        <td class="right">6,500.00</td>
+        <td class="right">97,500.00</td>
+        <td class="right">9%</td>
+        <td class="right">8,775.00</td>
+        <td class="right">9%</td>
+        <td class="right">8,775.00</td>
+        <td class="right">1,15,050.00</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Annual IT Support &amp; Maintenance Services<br><span class="hsn-badge">SAC 9983</span></td>
+        <td class="mono">9983</td>
+        <td class="right">1</td>
+        <td>JOB</td>
+        <td class="right">25,000.00</td>
+        <td class="right">25,000.00</td>
+        <td class="right">9%</td>
+        <td class="right">2,250.00</td>
+        <td class="right">9%</td>
+        <td class="right">2,250.00</td>
+        <td class="right">29,500.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Totals -->
+  <div class="totals-wrap">
+    <table class="totals">
+      <tr class="subtotal">
+        <td>Taxable Amount</td>
+        <td>₹ 5,71,500.00</td>
+      </tr>
+      <tr class="tax-row">
+        <td>Add: CGST @ 9%</td>
+        <td>₹ 51,435.00</td>
+      </tr>
+      <tr class="tax-row">
+        <td>Add: SGST @ 9%</td>
+        <td>₹ 51,435.00</td>
+      </tr>
+      <tr class="tax-row">
+        <td>IGST</td>
+        <td>₹ 0.00</td>
+      </tr>
+      <tr class="tax-row">
+        <td>Cess</td>
+        <td>₹ 0.00</td>
+      </tr>
+      <tr class="tax-row">
+        <td>Round Off</td>
+        <td>₹ 0.00</td>
+      </tr>
+      <tr class="grand">
+        <td>GRAND TOTAL</td>
+        <td>₹ 6,74,370.00</td>
+      </tr>
+    </table>
+  </div>
+
+  <p class="words">Amount in words: <span>Rupees Six Lakhs Seventy Four Thousand Three Hundred Seventy Only</span></p>
+
+  <!-- Footer -->
+  <div class="footer-grid">
+    <div class="bank-box">
+      <h3>Bank Details</h3>
+      <p>
+        <strong>Bank:</strong> HDFC Bank, Senapati Bapat Road, Pune<br>
+        <strong>Account Name:</strong> TechSupply India Pvt Ltd<br>
+        <strong>Account No.:</strong> 98765432101234<br>
+        <strong>IFSC Code:</strong> HDFC0001234<br>
+        <strong>Account Type:</strong> Current
+      </p>
+    </div>
+    <div class="bank-box">
+      <h3>Terms &amp; Conditions</h3>
+      <p>
+        1. Payment due within 15 days of invoice date.<br>
+        2. Goods once sold will not be taken back.<br>
+        3. Interest @ 18% p.a. on delayed payments.<br>
+        4. Subject to Pune jurisdiction only.<br>
+        5. E&amp;OE
+      </p>
+    </div>
+    <div class="sign-box">
+      <h3>For TechSupply India Pvt Ltd</h3>
+      <div class="sign-line">Authorised Signatory</div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    This is a computer generated invoice and does not require a physical signature. &nbsp;|&nbsp;
+    GSTIN verified on GST Portal. &nbsp;|&nbsp; IRN generation applicable above ₹5Cr turnover.
+  </div>
+
+</div>
+</body>
+</html>
